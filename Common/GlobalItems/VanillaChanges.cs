@@ -177,14 +177,13 @@ namespace UniverseOfSwords.Common.GlobalItems
                 {
                     case ItemID.Starfury:
                         Vector2 pointPosition = new(player.Center.X + Main.rand.Next(201) * -player.direction + (target.Center.X - player.position.X), player.MountedCenter.Y - 600f);
-                        Vector2 targetPosition = target.Center;
-                        Vector2 vec = targetPosition;
-                        Vector2 vector60 = (pointPosition - targetPosition).SafeNormalize(new Vector2(0f, -1f));
+                        Vector2 vec = target.Center;
+                        Vector2 speed = (pointPosition - target.Center).SafeNormalize(-Vector2.UnitY);
                         while (vec.Y > pointPosition.Y && WorldGen.SolidTile(vec.ToTileCoordinates()))
                         {
-                            vec += vector60 * 16f;
+                            vec += speed * 16f;
                         }
-                        Projectile.NewProjectile(target.GetSource_OnHit(target), pointPosition, -vector60 * item.shootSpeed, ProjectileID.Starfury, damageDone, hit.Knockback, player.whoAmI, 0f, vec.Y);
+                        Projectile.NewProjectile(target.GetSource_OnHit(target), pointPosition, -speed * item.shootSpeed, item.shoot, damageDone, hit.Knockback, player.whoAmI, 0f, vec.Y);
                         target.AddBuff(BuffID.OnFire, 300);
                         break;
                     case ItemID.OrichalcumSword:
@@ -212,6 +211,9 @@ namespace UniverseOfSwords.Common.GlobalItems
                     case ItemID.Meowmere:
                     case ItemID.BeamSword:
                         Projectile.NewProjectileDirect(target.GetSource_OnHit(target), player.Center, Vector2.Normalize(target.Center - player.Center) * item.shootSpeed, item.shoot, item.damage, item.knockBack, player.whoAmI);
+                        break;
+                    case ItemID.PearlwoodSword:
+                        Projectile.NewProjectileDirect(target.GetSource_OnHit(target), player.Center, Vector2.Normalize(target.Center - player.Center) * 4f, ModContent.ProjectileType<PearlwoodProj>(), item.damage, item.knockBack, player.whoAmI);
                         break;
                 }
             }
@@ -247,7 +249,10 @@ namespace UniverseOfSwords.Common.GlobalItems
     {
         public override void SetStaticDefaults()
         {
-            base.SetStaticDefaults();
+            ProjectileID.Sets.TrailCacheLength[ProjectileID.DeathSickle] = 10;
+            ProjectileID.Sets.TrailCacheLength[ProjectileID.IceSickle] = 10;
+            ProjectileID.Sets.TrailingMode[ProjectileID.IceSickle] = 2;
+            ProjectileID.Sets.TrailingMode[ProjectileID.DeathSickle] = 2;
         }
 
         public override void SetDefaults(Projectile entity)

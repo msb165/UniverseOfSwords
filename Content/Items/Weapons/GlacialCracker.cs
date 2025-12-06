@@ -17,8 +17,8 @@ namespace UniverseOfSwords.Content.Items.Weapons
 
         public override void SetDefaults()
         {
-            Item.width = 162;
-            Item.height = 162;
+            Item.width = 80;
+            Item.height = 80;
             Item.scale = 1f;
             Item.rare = ItemRarityID.Red;
             Item.useStyle = ItemUseStyleID.Swing;
@@ -43,10 +43,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
             }
         }
 
-        public override void UseStyle(Player player, Rectangle heldItemFrame)
-        {
-            player.itemLocation = player.Center;
-        }
+        public override void UseStyle(Player player, Rectangle heldItemFrame) => player.itemLocation = player.Center;
 
         public override void AddRecipes()
         {

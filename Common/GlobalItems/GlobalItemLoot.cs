@@ -12,15 +12,16 @@ namespace UniverseOfSwords.Common.GlobalItems
     {
         public override void ModifyItemLoot(Item item, ItemLoot itemLoot)
         {
+            Conditions.NotExpert isNotExpert = new();
             Conditions.IsHardmode hardmode = new();
             if (ItemID.Sets.BossBag[item.type] || ItemID.Sets.IsFishingCrate[item.type] || ItemID.Sets.IsFishingCrateHardmode[item.type])
             {
                 itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<SwordMatter>(), 10, 1, 5));
             }
 
-            if (ItemID.Sets.BossBag[item.type] && !Main.hardMode)
+            if (ItemID.Sets.BossBag[item.type] && !ItemID.Sets.PreHardmodeLikeBossBag[item.type])
             {
-                itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<UpgradeMatter>(), 6, 2, 10));
+                itemLoot.Add(ItemDropRule.ByCondition(hardmode, ModContent.ItemType<UpgradeMatter>(), 3, 2, 10));
             }
 
             switch (item.type)

@@ -1,8 +1,6 @@
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader.IO;
 using Terraria.ModLoader;
-using Terraria.GameContent.Generation;
 using System.Collections.Generic;
 using Terraria.WorldBuilding;
 using Terraria.IO;

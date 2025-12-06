@@ -6,13 +6,13 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Utilities;
+using UniverseOfSwords.Content.Items.Placeable.Banners;
 using UniverseOfSwords.Content.Items.Weapons;
 
 namespace UniverseOfSwords.Content.NPCs
 {
     public class Nazgul : ModNPC
     {
-
         public override void SetStaticDefaults()
         {
             Main.npcFrameCount[Type] = 4;
@@ -29,21 +29,20 @@ namespace UniverseOfSwords.Content.NPCs
             NPC.lifeMax = 200;
             NPC.HitSound = SoundID.NPCHit56;
             NPC.DeathSound = SoundID.NPCDeath56;
-            NPC.value = Item.buyPrice(0, 0, 20, 0);
+            NPC.value = Item.buyPrice(silver: 20);
             NPC.aiStyle = NPCAIStyleID.Fighter;
-            AnimationType = NPCID.Zombie;
             NPC.knockBackResist = 0.1f;
             NPC.buffImmune[BuffID.Poisoned] = true;
             NPC.buffImmune[BuffID.Confused] = true;
             NPC.buffImmune[BuffID.CursedInferno] = true;
             NPC.buffImmune[BuffID.Ichor] = true;
             NPC.buffImmune[BuffID.OnFire] = false;
+            AnimationType = NPCID.Zombie;
+            Banner = Type;
+            BannerItem = ModContent.ItemType<NazgulBanner>();
         }
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo)
-        {
-            target.AddBuff(BuffID.CursedInferno, 600, true);
-        }
+        public override void OnHitPlayer(Player target, Player.HurtInfo hurtInfo) => target.AddBuff(BuffID.CursedInferno, 600, true);
 
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {

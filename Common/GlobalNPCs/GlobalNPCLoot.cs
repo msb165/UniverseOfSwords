@@ -36,10 +36,7 @@ namespace UniverseOfSwords.Common.GlobalNPCs
             if (npc.boss)
             {
                 npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SwordMatter>(), 3, 5, 30));
-                if (Main.hardMode)
-                {
-                    npcLoot.Add(ItemDropRule.ByCondition(isNotExpert, ModContent.ItemType<UpgradeMatter>(), 6, 2, 10));
-                }
+                npcLoot.Add(ItemDropRule.ByCondition(hardMode, ModContent.ItemType<UpgradeMatter>(), 3, 2, 10));
             }
 
             if (Array.IndexOf([NPCID.EaterofWorldsHead, NPCID.EaterofWorldsBody, NPCID.EaterofWorldsTail], npc.type) > -1)

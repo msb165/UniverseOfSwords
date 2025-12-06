@@ -1,14 +1,7 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
-using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.GameInput;
-using UniverseOfSwords.Buffs;
 
 namespace UniverseOfSwords
 {
@@ -34,7 +27,7 @@ namespace UniverseOfSwords
 
         public override void UpdateBadLifeRegen()
         {
-            if (eBlaze)  // make sure you add the right bool
+            if (eBlaze) 
             {
                 //Player.lifeRegen -= 40000; //this make so the player take damage, the highter is the value the more life losing.
                 Player.lifeRegen -= 4; //this make so the player take damage, the highter is the value the more life losing.

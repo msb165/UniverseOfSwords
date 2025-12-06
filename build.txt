@@ -1,7 +1,4 @@
-author = Gnom
-version = 1.0
 displayName = Universe Of Swords
-hideCode = false
-hideResources = false
+author = Gnom, Kosky
+version = 1.0.1
 includeSource = true
-buildIgnore = *.csproj, *.user, obj\*, bin\*, .vs\*

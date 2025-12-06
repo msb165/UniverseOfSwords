@@ -23,7 +23,6 @@ namespace UniverseOfSwords.Content.Items.Weapons
 			Item.scale = 1.25f;
             Item.UseSound = SoundID.Item1;
             Item.autoReuse = true;
-            Item.useTurn = true;
             Item.channel = true;
             Item.noMelee = true;
             Item.noUseGraphic = true;

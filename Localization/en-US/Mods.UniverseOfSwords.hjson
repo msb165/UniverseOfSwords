@@ -1608,6 +1608,16 @@ Items: {
 		DisplayName: Zenith
 		Tooltip: A shorter ranged version of Zenith
 	}
+
+	SkullOfFury: {
+		DisplayName: Skull Of Fury
+		Tooltip: ""
+	}
+
+	TrueEnchantedSwordBanner: {
+		DisplayName: True Enchanted Sword Banner
+		Tooltip: ""
+	}
 }
 
 Projectiles: {
@@ -1770,6 +1780,8 @@ Projectiles: {
 	TrueTerrabladeEnergy.DisplayName: True Terrablade Energy
 	InfluxWaverClone.DisplayName: Influx Waver
 	DeusExcaliburBeam.DisplayName: Deus Excalibur
+	PearlwoodProj.DisplayName: Pearlwood Proj
+	EnchantedSwordProj.DisplayName: Enchanted Sword Proj
 }
 
 Configs: {
@@ -1848,6 +1860,8 @@ NPCs: {
 			Princess_LovesNPC: I like {NPCName}.
 		}
 	}
+
+	TrueEnchantedSword.DisplayName: True Enchanted Sword
 }
 
 Misc.ReflectionChance: "[c/AC1CEE:projectile reflection chance]"

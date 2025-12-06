@@ -24,7 +24,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.height = 68;
             Item.scale = 1.25f;
             Item.rare = ItemRarityID.Red;
-            Item.useStyle = ItemUseStyleID.Shoot;
+            Item.useStyle = ItemUseStyleID.Swing;
             Item.useTime = 15;
             Item.useAnimation = 15;
             Item.damage = 60;

@@ -8,7 +8,7 @@ using UniverseOfSwords.Utilities;
 
 namespace UniverseOfSwords.Content.Projectiles.Common
 {
-    public class ForcefieldShield : ModProjectile
+    public class ProjectileForcefield : ModProjectile
     {
         public override string Texture => UniverseUtils.TexturesPath + "Empty";
         public override bool? CanDamage() => false;
@@ -48,6 +48,7 @@ namespace UniverseOfSwords.Content.Projectiles.Common
 
                     if (proj.whoAmI != Projectile.whoAmI && Projectile.ai[0] == 0f && proj.Hitbox.Intersects(Projectile.Hitbox) && proj.hostile && !ugp.decreasedDamage)
                     {
+                        Projectile.ai[0] = 1f;
                         float decreasePercent = Main.rand.Next(80, 100) * 0.01f;
 
                         CombatText.NewText(new Rectangle((int)Projectile.position.X, (int)Projectile.position.Y, Player.width, Player.height), CombatText.HealLife, $"{MathF.Ceiling(decreasePercent * 100)}%");

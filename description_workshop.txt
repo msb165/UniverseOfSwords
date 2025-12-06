@@ -1,0 +1,44 @@
+[h1]Introduction[/h1]
+[b]Universe Of Swords[/b] is a mod with the main goal of introducing new swords and mechanics to the game and improving overall the melee class experience.
+[hr][/hr]
+[h2]Credits[/h2]
+
+[h3]Code[/h3]
+[list]
+[*]Gnome
+[*]Kosky
+[*]Eldrazi
+[/list]
+
+[h3]Sprites[/h3]
+[list]
+[*]Gnome
+[*]Kosky
+[*]HORRIOR
+[*]mutater
+[*]ПYX
+[*]Supreme King of cats
+[/list]
+[hr][/hr]
+[h2]Content[/h2]
+
+This mod currently features:
+[list]
+[*]100+ swords
+[*]1 new Town NPC
+[*]2 new mechanics
+[/list]
+
+[h2]Mechanics[/h2]
+
+This mod introduces new mechanics for the melee class, such as:
+
+[h3]Projectile Reflection[/h3]
+
+While attacking, every sword now has a small chance of reflecting hostile projectiles.
+
+[h3]Bonus drops[/h3]
+
+A mechanic similar to the Nebula armor's set bonus. On Hardmode, for every time the player hits an enemy, there's a chance of dropping hearts or other boosters (melee damage or speed).
+
+[hr][/hr]
