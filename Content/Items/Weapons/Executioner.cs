@@ -48,10 +48,10 @@ namespace UniverseOfSwords.Content.Items.Weapons
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             Vector2 newSpeed = new(1f * player.direction, 1f);
-            Projectile.NewProjectile(source, position + new Vector2(0f, -200f), newSpeed, type, damage, knockback, player.whoAmI);
-            Projectile.NewProjectile(source, player.MountedCenter + new Vector2(0f, -100f), newSpeed, type, damage, knockback, player.whoAmI);
-            Projectile.NewProjectile(source, position + new Vector2(-player.direction * 250f, -200f), newSpeed, type, damage, knockback, player.whoAmI);
-            Projectile.NewProjectile(source, position + new Vector2(player.direction * 100f, -200f), newSpeed, type, damage, knockback, player.whoAmI);
+            Projectile.NewProjectile(source, position + new Vector2(0f, -200f), newSpeed, type, damage / 2, knockback, player.whoAmI);
+            Projectile.NewProjectile(source, player.MountedCenter + new Vector2(0f, -100f), newSpeed, type, damage / 2, knockback, player.whoAmI);
+            Projectile.NewProjectile(source, position + new Vector2(-player.direction * 250f, -200f), newSpeed, type, damage / 2, knockback, player.whoAmI);
+            Projectile.NewProjectile(source, position + new Vector2(player.direction * 100f, -200f), newSpeed, type, damage / 2, knockback, player.whoAmI);
             return false;
         }
     }

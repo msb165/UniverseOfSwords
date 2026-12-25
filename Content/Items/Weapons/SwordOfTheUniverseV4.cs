@@ -25,7 +25,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
         {
             Item.width = 80;
             Item.height = 80;
-            Item.scale = 1f;
+            Item.scale = 2f;
             Item.rare = ItemRarityID.Red;
             Item.crit = 16;
             Item.useStyle = ItemUseStyleID.Swing;
@@ -43,6 +43,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.GetGlobalItem<ReflectionChance>().reflectChance = 10;
             Item.noMelee = true;
             Item.channel = true;
+            Item.flame = true;
         }
 
         public override void HoldItem(Player player)

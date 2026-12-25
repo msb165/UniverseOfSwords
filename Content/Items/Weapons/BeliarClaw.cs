@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using UniverseOfSwords.Common;
@@ -26,7 +27,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.useAnimation = 20;
             Item.damage = 100;
             Item.knockBack = 12f;
-            Item.UseSound = SoundID.Item1;
+            Item.UseSound = new SoundStyle(UniverseUtils.SoundsPath + "Item/swing_sound1");
             Item.value = Item.sellPrice(gold: 1);
             Item.autoReuse = true;
             Item.DamageType = DamageClass.Melee;

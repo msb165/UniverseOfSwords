@@ -20,19 +20,17 @@ namespace UniverseOfSwords.Content.Items.Weapons
 
         public override void SetDefaults()
         {
-            Item.width = 68;
-            Item.height = 68;
+            Item.Size = new(34);
             Item.scale = 1.25f;
-            Item.rare = ItemRarityID.Red;
+            Item.rare = ItemRarityID.Yellow;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.useTime = 15;
             Item.useAnimation = 15;
-            Item.damage = 60;
+            Item.damage = 72;
             Item.knockBack = 7f;
             Item.shoot = ModContent.ProjectileType<Projectiles.Held.TrueRuneBlade>();
             Item.shootSpeed = 1f;
             Item.value = Item.sellPrice(gold: 6);
-            Item.expert = true;
             Item.autoReuse = true;
             Item.channel = true;
             Item.noMelee = true;
@@ -40,6 +38,8 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.DamageType = DamageClass.MeleeNoSpeed;
             Item.holdStyle = 0;
         }
+
+        public override bool CanUseItem(Player player) => player.ownedProjectileCounts[Item.shoot] < 1;
 
         public override void HoldItem(Player player)
         {

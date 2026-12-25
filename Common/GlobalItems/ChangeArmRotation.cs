@@ -10,6 +10,7 @@ namespace UniverseOfSwords.Common.GlobalItems
     {
         public override void UseStyle(Item item, Player player, Rectangle heldItemFrame)
         {
+            return;
             int[] allowedTypes = [ItemID.NightsEdge, ItemID.TerraBlade, ItemID.TrueNightsEdge, ItemID.Excalibur, ItemID.TrueExcalibur];
             if ((item.DamageType == DamageClass.Melee || item.DamageType == DamageClass.MeleeNoSpeed) && !item.noMelee && !item.noUseGraphic && item.useStyle == ItemUseStyleID.Swing || allowedTypes.Contains(item.type))
             {
@@ -23,7 +24,7 @@ namespace UniverseOfSwords.Common.GlobalItems
                     rotation *= player.gravDir;
                     rotation += MathHelper.PiOver2 * player.direction;
                 }
-                player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, rotation );
+                player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, rotation);
                 player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.ThreeQuarters, rotation);
             }
         }

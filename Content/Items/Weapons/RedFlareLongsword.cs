@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using UniverseOfSwords.Common;
@@ -12,6 +13,8 @@ namespace UniverseOfSwords.Content.Items.Weapons
 {
     public class RedFlareLongsword : ModItem
     {
+        public int swingDirection = 1;
+
         public override void SetStaticDefaults()
         {
             // DisplayName.SetDefault("Scarlet Flare Longsword");
@@ -30,16 +33,28 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.useAnimation = 30;
             Item.damage = 92;
             Item.knockBack = 5f;
-            Item.shoot = ModContent.ProjectileType<ScarletFlareBolt>();
-            Item.shootSpeed = 6f;
+            //Item.shoot = ModContent.ProjectileType<ScarletFlareBolt>();
+            Item.shoot = ModContent.ProjectileType<Projectiles.Held.RedFlareLongsword>();
+            Item.shootSpeed = 1f;
             Item.UseSound = SoundID.Item45;
             Item.value = Item.sellPrice(gold: 10);
             Item.autoReuse = true;
             Item.DamageType = DamageClass.Melee;
             Item.holdStyle = 0;
+            Item.noMelee = true;
+            Item.channel = true;
+            Item.noUseGraphic = true;
         }
 
-        public override void HoldItem(Player player) => Item.holdStyle = ModContent.GetInstance<UniverseConfig>().enableHoldStyle ? 999 : 0;
+        public override bool CanUseItem(Player player) => player.ownedProjectileCounts[Item.shoot] < 1;
+
+        public override bool MeleePrefix() => true;
+
+        public override void HoldItem(Player player)
+        {
+            Item.noUseGraphic = player.ItemAnimationActive;
+            Item.holdStyle = ModContent.GetInstance<UniverseConfig>().enableHoldStyle ? 999 : 0;
+        }
 
         public override void HoldStyle(Player player, Rectangle heldItemFrame)
         {
@@ -55,6 +70,13 @@ namespace UniverseOfSwords.Content.Items.Weapons
             {
                 UniverseUtils.SpawnRotatedDust(player, DustID.LifeDrain, 1.25f, (int)(30 * Item.scale), (int)(90 * Item.scale));
             }
+        }
+
+        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+        {
+            swingDirection *= -1;
+            Projectile.NewProjectile(source, player.MountedCenter, velocity, type, Item.damage, knockback, player.whoAmI, ai1: swingDirection);
+            return false;
         }
 
         public override void AddRecipes()

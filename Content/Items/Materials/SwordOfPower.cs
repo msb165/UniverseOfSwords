@@ -13,7 +13,7 @@ namespace UniverseOfSwords.Content.Items.Materials
         
         public override void SetDefaults()
         {
-            Item.Size = new(64);
+            Item.Size = new(48);
             Item.rare = ItemRarityID.Orange;            
             Item.useStyle = ItemUseStyleID.Swing;             
             Item.useTime = 20;   

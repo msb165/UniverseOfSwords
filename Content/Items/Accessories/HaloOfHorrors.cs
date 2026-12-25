@@ -21,8 +21,8 @@ namespace UniverseOfSwords.Content.Items.Accessories
 
         public override void SetDefaults()
         {
-            Item.width = 162;
-            Item.height = 162;
+            Item.width = 75;
+            Item.height = 75;
             Item.value = Item.sellPrice(platinum: 1);
             Item.rare = ItemRarityID.Purple;
             Item.expert = true;
@@ -36,11 +36,7 @@ namespace UniverseOfSwords.Content.Items.Accessories
             player.lifeRegen += 40;
             player.GetAttackSpeed(DamageClass.Melee) -= 0.30f;
             player.statLifeMax2 += 2000;
-            player.GetDamage(DamageClass.Melee) += 0.15f;
-            player.GetDamage(DamageClass.Magic) += 0.15f;
-            player.GetDamage(DamageClass.Throwing) += 0.15f;
-            player.GetDamage(DamageClass.Summon) += 0.15f;
-            player.GetDamage(DamageClass.Ranged) += 0.15f;
+            player.GetDamage(DamageClass.Generic) += 0.15f;
             player.AddBuff(BuffID.Rabies, 300);
             player.AddBuff(BuffID.PotionSickness, 10);
         }

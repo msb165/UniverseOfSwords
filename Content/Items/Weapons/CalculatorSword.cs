@@ -56,7 +56,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
                     if (npc.active && npc.Distance(Main.MouseWorld) < 16f && Main.mouseRight && Main.mouseRightRelease)
                     {
                         Main.NewText($"Calculating...\nNPC's name: {npc.FullName}\nNPC's defense: {npc.defense}\nNPC's current HP: {npc.life}\nNPC's damage: {npc.damage}\n" +
-                            $"Possible number of hits needed to defeat this enemy: {MathF.Ceiling(((float)npc.life / (float)Item.damage))}");
+                            $"Possible number of hits needed to defeat this enemy: {MathF.Ceiling(((float)npc.life / (float)player.GetWeaponDamage(Item)))}");
                     }
                 }
             }

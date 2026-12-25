@@ -1,5 +1,6 @@
 using Terraria;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using UniverseOfSwords.Content.Items.Placeable;
 
@@ -25,15 +26,12 @@ namespace UniverseOfSwords.Content.Items.Armor
 			Item.rare = ItemRarityID.Cyan;
 			Item.defense = 20;
 		}
-		
-		public override bool IsArmorSet(Item head, Item body, Item legs)
-        {
-            return head.type == ModContent.ItemType<BlueDamascusHelmet>() && legs.type == ModContent.ItemType<BlueDamascusLeggings>();
-        }
-		
-		public override void UpdateArmorSet(Player player)
+
+        public override bool IsArmorSet(Item head, Item body, Item legs) => head.type == ModContent.ItemType<BlueDamascusHelmet>() && legs.type == ModContent.ItemType<BlueDamascusLeggings>();
+
+        public override void UpdateArmorSet(Player player)
 		{
-			player.setBonus = "14% endurance, 7% increased melee critical chance, maximum life increased by 60";
+			player.setBonus = (string)Language.GetOrRegister("Mods.UniverseOfSwords.BlueDamascusArmor.SetBonus");
 			player.endurance += 0.14f;
 			player.GetCritChance(DamageClass.Melee) += 7;
 			player.statLifeMax2 += 60;
@@ -49,12 +47,12 @@ namespace UniverseOfSwords.Content.Items.Armor
 		{
 			Recipe recipe = CreateRecipe();
 			recipe.AddIngredient(ModContent.ItemType<DamascusBar>(), 15);
-			recipe.AddIngredient(null, "DamascusBreastplate", 1);
+			recipe.AddIngredient(null, "DamascusBreastplate");
 			recipe.AddIngredient(ItemID.SoulofMight, 15);
 			recipe.AddIngredient(ItemID.SoulofSight, 15);
 			recipe.AddIngredient(ItemID.SoulofFright, 15);
 			recipe.AddIngredient(ItemID.IronskinPotion, 15);
-			recipe.AddIngredient(ItemID.HallowedPlateMail, 1);
+			recipe.AddIngredient(ItemID.HallowedPlateMail);
             recipe.AddIngredient(ModContent.ItemType<BlackBar>(), 8);
             recipe.AddTile(TileID.MythrilAnvil);			
 			recipe.Register();

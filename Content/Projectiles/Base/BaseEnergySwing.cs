@@ -57,13 +57,13 @@ namespace UniverseOfSwords.Content.Projectiles.Base
             Vector2 dustVel = (randomRotation + Projectile.ai[0] * MathHelper.PiOver2).ToRotationVector2();
             if (Main.rand.NextFloat() * 2f < Projectile.Opacity)
             {
-                Dust dust = Dust.NewDustPerfect(Projectile.Center + randomRotation.ToRotationVector2() * (Main.rand.NextFloat() * 80f * Projectile.scale + 20f * Projectile.scale), 278, dustVel * 1f, 100, Color.Lerp(DustColorFrom, DustColorTo, Main.rand.NextFloat() * 0.3f), 0.4f);
+                Dust dust = Dust.NewDustPerfect(Projectile.Center + randomRotation.ToRotationVector2() * (Main.rand.NextFloat() * 80f * Projectile.scale + 20f * Projectile.scale), DustID.FireworksRGB, dustVel * 1f, 100, Color.Lerp(DustColorFrom, DustColorTo, Main.rand.NextFloat() * 0.3f), 0.4f);
                 dust.fadeIn = 0.4f + Main.rand.NextFloat() * 0.15f;
                 dust.noGravity = true;
             }
             if (Main.rand.NextFloat() * 1.5f < Projectile.Opacity)
             {
-                Dust.NewDustPerfect(vector2, 43, dustVel * 1f, 100, DustColorTo * Projectile.Opacity, 1.25f * Projectile.Opacity);
+                Dust.NewDustPerfect(vector2, DustID.TintableDustLighted, dustVel * 1f, 100, DustColorTo * Projectile.Opacity, 1.25f * Projectile.Opacity);
             }
             Projectile.scale *= Projectile.ai[2];
             if (Projectile.localAI[0] >= Projectile.ai[1])

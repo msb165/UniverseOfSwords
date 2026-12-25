@@ -11,11 +11,11 @@ namespace UniverseOfSwords.Content.Projectiles.Held
     {
         public override string Texture => ModContent.GetInstance<Items.Weapons.SwordOfTheUniverseV4>().Texture;
 
-        public override float SwordLength => 160f;
+        public override float SwordLength => 60f;
 
         public override ref float SwingDirection => ref Projectile.ai[1];
 
-        public override float BaseScale => 0.7f;
+        public override float BaseScale => 1.8f;
 
         public override void AI()
         {

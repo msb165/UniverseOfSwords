@@ -107,11 +107,11 @@ namespace UniverseOfSwords.Content.Projectiles.Common
             bool flag2 = WorldGen.SolidTile(Framing.GetTileSafely(Projectile.position.ToTileCoordinates16()));
             for (int i = 0; i < 4; i++)
             {
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0f, 0f, 100, default(Color), 1.5f);
+                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0f, 0f, 100, default, 1.5f);
             }
             for (int j = 0; j < 4; j++)
             {
-                Dust dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 0, default(Color), 2.5f);
+                Dust dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 0, default, 2.5f);
                 dust.noGravity = true;
                 Dust dust2 = dust;
                 dust2.velocity *= 3f;
@@ -119,7 +119,7 @@ namespace UniverseOfSwords.Content.Projectiles.Common
                 {
                     dust.noLight = true;
                 }
-                dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 100, default(Color), 1.5f);
+                dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Vortex, 0f, 0f, 100, default, 1.5f);
                 dust2 = dust;
                 dust2.velocity *= 2f;
                 dust.noGravity = true;
@@ -128,7 +128,7 @@ namespace UniverseOfSwords.Content.Projectiles.Common
                     dust.noLight = true;
                 }
             }
-            int gore = Gore.NewGore(Projectile.GetSource_Death(), Projectile.position + new Vector2((float)(Projectile.width * Main.rand.Next(100)) / 100f, (float)(Projectile.height * Main.rand.Next(100)) / 100f) - Vector2.One * 10f, default(Vector2), Main.rand.Next(61, 64));
+            int gore = Gore.NewGore(Projectile.GetSource_Death(), Projectile.position + new Vector2((float)(Projectile.width * Main.rand.Next(100)) / 100f, (float)(Projectile.height * Main.rand.Next(100)) / 100f) - Vector2.One * 10f, default, Main.rand.Next(61, 64));
             Gore gore2 = Main.gore[gore];
             gore2.velocity *= 0.3f;
             Main.gore[gore].velocity.X += (float)Main.rand.Next(-10, 11) * 0.05f;

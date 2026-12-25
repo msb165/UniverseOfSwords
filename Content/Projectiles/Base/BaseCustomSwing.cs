@@ -8,10 +8,8 @@ using UniverseOfSwords.Utilities;
 
 namespace UniverseOfSwords.Content.Projectiles.Base
 {
-    public class BaseCustomSwing : ModProjectile
+    public abstract class BaseCustomSwing : ModProjectile
     {
-        public override string Texture => $"{UniverseUtils.VanillaTexturesPath}Item_{ItemID.IronBroadsword}";
-
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 120;
@@ -67,6 +65,11 @@ namespace UniverseOfSwords.Content.Projectiles.Base
         {
             Player.heldProj = Projectile.whoAmI;
             Player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, Projectile.rotation - MathHelper.PiOver2 - MathHelper.PiOver4);
+            Player.itemRotation = MathHelper.WrapAngle(Projectile.rotation - MathHelper.PiOver4);
+            if (Player.direction == -1)
+            {
+                Player.itemRotation += MathHelper.TwoPi;
+            }
         }
 
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)

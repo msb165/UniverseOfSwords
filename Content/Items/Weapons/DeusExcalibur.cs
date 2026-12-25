@@ -38,11 +38,17 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.shootSpeed = 1f;
             Item.shoot = ModContent.ProjectileType<Projectiles.Held.DeusExcalibur>();
             Item.holdStyle = 0;
+            Item.flame = true;
         }
 
         public override void HoldItem(Player player)
         {
             Item.noUseGraphic = player.ItemAnimationActive;
+            Item.flame = ModContent.GetInstance<UniverseConfig>().glowEffects;
+            if (ModContent.GetInstance<UniverseConfig>().glowEffects)
+            {
+                Lighting.AddLight(player.Center, Color.SkyBlue.ToVector3() * 0.75f);
+            }
             Item.holdStyle = ModContent.GetInstance<UniverseConfig>().enableHoldStyle ? 999 : 0;
         }
 

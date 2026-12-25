@@ -39,10 +39,12 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.noMelee = true;
             Item.shootsEveryUse = true;
             Item.holdStyle = 0;
+            Item.flame = true;
         }
 
         public override void HoldItem(Player player)
         {
+            Item.flame = ModContent.GetInstance<UniverseConfig>().glowEffects;
             Item.holdStyle = ModContent.GetInstance<UniverseConfig>().enableHoldStyle ? 999 : 0;
         }
 

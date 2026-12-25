@@ -11,11 +11,6 @@ namespace UniverseOfSwords.Content.Items.Weapons
 {
     public class GrenadeBlade : ModItem
     {
-        public override void SetStaticDefaults()
-        {
-            // Tooltip.SetDefault("'Some madman strapped a grenade to a sword to increase its damage. And now someone even crazier is wielding it as a weapon!'");
-        }
-
         public override void SetDefaults()
         {
             Item.width = 24;
@@ -43,6 +38,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
                 UniverseUtils.CustomHoldStyle(player, new Vector2(48f * player.direction, -64f), Vector2.UnitY * 4f);
             }
         }
+
         public override void OnHitNPC(Player player, NPC target, NPC.HitInfo hit, int damageDone)
         {
             if (UniverseUtils.IsAValidTarget(target))

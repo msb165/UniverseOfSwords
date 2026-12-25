@@ -23,7 +23,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
         {
             Item.width = 60;
             Item.height = 60;
-            Item.scale = 1.4f;
+            Item.scale = 1f;
             Item.rare = ItemRarityID.Red;
             Item.crit = 6;
             Item.useStyle = ItemUseStyleID.Swing;

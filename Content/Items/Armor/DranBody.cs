@@ -2,6 +2,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using UniverseOfSwords.Content.Items.Accessories;
 using UniverseOfSwords.Content.Items.Placeable;
 
 namespace UniverseOfSwords.Content.Items.Armor
@@ -51,13 +52,13 @@ namespace UniverseOfSwords.Content.Items.Armor
                 recipe.AddIngredient(calamity.Find<ModItem>("ExoPrism"), 10);
                 recipe.AddIngredient(calamity.Find<ModItem>("AshesofAnnihilation"), 5);
             }
-            recipe.AddIngredient(null, "LegendaryWarriorGauntlet");
+            recipe.AddIngredient(ModContent.ItemType<LegendaryWarriorGauntlet>());
 			recipe.AddIngredient(ModContent.ItemType<BlackBar>(), 15);
-			recipe.AddIngredient(null, "HaloOfHorrors", 1);
+			recipe.AddIngredient(ModContent.ItemType<HaloOfHorrors>());
 			recipe.AddIngredient(null, "BlueDamascusChestplate", 1);
 			recipe.AddIngredient(null, "GreenDamascusChestplate", 1);
 			recipe.AddIngredient(null, "RedDamascusChestplate", 1);
-			recipe.AddIngredient(ItemID.ObsidianRose, 1);
+			recipe.AddIngredient(ItemID.ObsidianRose);
 			recipe.AddTile(TileID.LunarCraftingStation);
 			recipe.Register();
 		}

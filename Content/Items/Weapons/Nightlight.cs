@@ -27,9 +27,18 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.autoReuse = true;
             Item.DamageType = DamageClass.Melee;
             Item.holdStyle = 0;
+            Item.flame = true;
         }
 
-        public override void HoldItem(Player player) => Item.holdStyle = ModContent.GetInstance<UniverseConfig>().enableHoldStyle ? 999 : 0;
+        public override void HoldItem(Player player)
+        {
+            if (ModContent.GetInstance<UniverseConfig>().glowEffects)
+            {
+                Lighting.AddLight(player.Center, Color.Violet.ToVector3() * 0.5f);
+            }
+            Item.flame = ModContent.GetInstance<UniverseConfig>().glowEffects;
+            Item.holdStyle = ModContent.GetInstance<UniverseConfig>().enableHoldStyle ? 999 : 0;
+        }
 
         public override void HoldStyle(Player player, Rectangle heldItemFrame)
         {
@@ -45,8 +54,8 @@ namespace UniverseOfSwords.Content.Items.Weapons
         {
             if (Main.rand.NextBool(2))
             {
-                UniverseUtils.SpawnRotatedDust(player, DustID.VilePowder, 1.5f, end: (int)(90 * Item.scale));
-                UniverseUtils.SpawnRotatedDust(player, DustID.PinkTorch, 1.5f, end: (int)(90 * Item.scale));
+                UniverseUtils.SpawnRotatedDust(player, DustID.VilePowder, 1.5f, end: (int)(70 * Item.scale));
+                UniverseUtils.SpawnRotatedDust(player, DustID.PinkTorch, 1.5f, end: (int)(70 * Item.scale));
             }
         }
 

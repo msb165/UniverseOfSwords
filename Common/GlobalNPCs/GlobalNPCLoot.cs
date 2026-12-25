@@ -180,9 +180,6 @@ namespace UniverseOfSwords.Common.GlobalNPCs
                 case NPCID.GiantBat:
                     npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<BatSlayer>(), 15));
                     break;
-                case NPCID.Piranha:
-                    npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Biter>(), 15));
-                    break;
                 case NPCID.GoblinPeon:
                     npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<GoblinKnife>(), 15));
                     break;
@@ -191,6 +188,9 @@ namespace UniverseOfSwords.Common.GlobalNPCs
                     break;
                 case NPCID.MartianSaucerCore:
                     npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<MartianSaucerCore>(), 3));
+                    break;
+                case NPCID.MartianWalker:
+                    npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<ElectricShortsword>(), 4));
                     break;
             }
         }

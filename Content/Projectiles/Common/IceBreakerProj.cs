@@ -85,14 +85,19 @@ namespace UniverseOfSwords.Content.Projectiles.Common
         public void NormalBehaviour()
         {
             Projectile.rotation = MathHelper.PiOver2 + MathHelper.PiOver4;
-            Projectile.velocity.Y = UniverseUtils.Easings.EaseInBack(Timer / 50f) * 50f;
-            if (Projectile.velocity.Y > 24f)
+            float speed = MathHelper.Clamp(UniverseUtils.Easings.EaseInBack(Timer / 50f) * 50f, -24f, 24f);
+            if (Timer < 40f)
             {
-                Projectile.velocity.Y = 24f;
+                Projectile.velocity.Y = speed;
             }
-            // Prevents the projectile from getting stuck if there are solid tiles above the player.
+            if (Timer > 40f)
+            {
+                Timer = 40f;
+            }
+
             Dust dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.SpectreStaff, 0, -8f, Scale: 2f);
             dust.noGravity = true;
+
         }
 
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)

@@ -4,6 +4,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using UniverseOfSwords.Content.Dusts;
 using UniverseOfSwords.Utilities;
 using UniverseOfSwords.Utilities.Projectiles;
 
@@ -31,6 +32,7 @@ namespace UniverseOfSwords.Content.Projectiles.Common
             Projectile.DamageType = DamageClass.Melee;
             Projectile.tileCollide = false;
             Projectile.extraUpdates = 1;
+            Projectile.noEnchantmentVisuals = true;
         }
 
         int attackTarget = -1;
@@ -41,7 +43,8 @@ namespace UniverseOfSwords.Content.Projectiles.Common
 
             for (int i = 0; i < 3; i++)
             {
-                Dust dust = Dust.NewDustPerfect(Projectile.position, DustID.LifeDrain, Vector2.Zero, 100, Scale: 1.25f);
+                Dust dust = Dust.NewDustPerfect(Projectile.position, ModContent.DustType<GlowDust>(), Alpha: 100, newColor: Color.Red, Scale: 0.75f);
+                dust.velocity *= 0f;
                 dust.position = Projectile.Center - Projectile.velocity / 3f * i;
                 dust.noGravity = true;
             }
@@ -73,9 +76,9 @@ namespace UniverseOfSwords.Content.Projectiles.Common
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 10; i++)
+            for (int i = 0; i < 3; i++)
             {
-                Dust dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.LifeDrain, Alpha: 100, Scale: 2.5f);
+                Dust dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, ModContent.DustType<GlowDust>(), Alpha: 100, newColor: Color.Red, Scale:1f);
                 dust.velocity *= 4f;
                 dust.noGravity = true;
             }

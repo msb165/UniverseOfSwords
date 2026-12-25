@@ -26,7 +26,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.rare = ItemRarityID.Purple;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.useTime = 15;
-            Item.useAnimation = 15;
+            Item.useAnimation = Item.useTime;
             Item.damage = 200;
             Item.knockBack = 10f;
             Item.UseSound = SoundID.Item105;
@@ -40,10 +40,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.holdStyle = 0;
         }
 
-        public override void HoldItem(Player player)
-        {
-            Item.holdStyle = ModContent.GetInstance<UniverseConfig>().enableHoldStyle ? 999 : 0;
-        }
+        public override void HoldItem(Player player) => Item.holdStyle = ModContent.GetInstance<UniverseConfig>().enableHoldStyle ? 999 : 0;
 
         public override void HoldStyle(Player player, Rectangle heldItemFrame)
         {
@@ -59,21 +56,18 @@ namespace UniverseOfSwords.Content.Items.Weapons
         {
             if (player.altFunctionUse == 2)
             {
-                Item.useStyle = ItemUseStyleID.Swing;
-                Item.useTime = 40;
-                Item.useAnimation = 40;
-                Item.damage = 100;
                 Item.shoot = ModContent.ProjectileType<MaelstormTornado>();
                 Item.shootsEveryUse = false;
             }
             else
             {
-                Item.useStyle = ItemUseStyleID.Swing;
                 Item.shoot = ModContent.ProjectileType<MaelstormStar>();
                 Item.shootsEveryUse = true;
             }
             return base.CanUseItem(player);
         }
+
+        public override float UseSpeedMultiplier(Player player) => player.altFunctionUse == 2 ? 0.25f : 1f;
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
@@ -83,8 +77,8 @@ namespace UniverseOfSwords.Content.Items.Weapons
 
             if (player.altFunctionUse == 2)
             {
-                Projectile.NewProjectile(source, player.Center, Vector2.UnitX * player.direction * 2f, ModContent.ProjectileType<MaelstormTornado>(), damage, knockback, player.whoAmI);
-                Projectile.NewProjectile(source, player.Center, -Vector2.UnitX * player.direction * 2f, ModContent.ProjectileType<MaelstormTornado>(), damage, knockback, player.whoAmI);
+                Projectile.NewProjectile(source, player.Center, Vector2.UnitX * player.direction * 2f, ModContent.ProjectileType<MaelstormTornado>(), damage / 2, knockback, player.whoAmI);
+                Projectile.NewProjectile(source, player.Center, -Vector2.UnitX * player.direction * 2f, ModContent.ProjectileType<MaelstormTornado>(), damage / 2, knockback, player.whoAmI);
             }
 
             return false;

@@ -29,6 +29,8 @@ namespace UniverseOfSwords.Content.Items.Materials
             Item.rare = ItemRarityID.Orange;
         }
 
+        public override void PostUpdate() => Lighting.AddLight(Item.position, Color.Violet.ToVector3() * 0.5f);
+
         public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
         {
             return base.PreDrawInInventory(spriteBatch, position, frame, drawColor, itemColor, origin, scale);
@@ -43,7 +45,7 @@ namespace UniverseOfSwords.Content.Items.Materials
             float timerGlow = MathF.Cos((float)Main.timeForVisualEffects * MathHelper.TwoPi / 30f);
             for (int i = 0; i < 8f; i++)
             {
-                spriteBatch.Draw(texture, drawPos + new Vector2(0f, 1f).RotatedBy(MathHelper.PiOver4 * i) * (4f + 1f * timerGlow), texture.Frame(), Color.White with { A = 0 } * 0.25f, rotation, drawOrigin, scale, SpriteEffects.None, 0f);
+                spriteBatch.Draw(texture, drawPos + Vector2.UnitY.RotatedBy(MathHelper.PiOver4 * i) * (4f + 1f * timerGlow), texture.Frame(), Color.White with { A = 0 } * 0.25f, rotation, drawOrigin, scale, SpriteEffects.None, 0f);
             }
             for (float i = 0f; i < 1f; i += 0.25f)
             {

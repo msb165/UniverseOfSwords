@@ -17,5 +17,8 @@ namespace UniverseOfSwords.Common
         [Header("Misc")]
         [DefaultValue(true)]
         public bool enableHoldStyle;
+
+        [DefaultValue(true)]
+        public bool glowEffects;
     }
 }

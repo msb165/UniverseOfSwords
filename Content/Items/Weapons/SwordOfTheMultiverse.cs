@@ -22,6 +22,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
 
         public override void SetDefaults()
         {
+            Mod calamity = UniverseOfSwords.Instance.CalamityMod;
             Item.width = 100;
             Item.height = 100;
             Item.rare = ItemRarityID.Expert;
@@ -29,7 +30,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.useStyle = ItemUseStyleID.Swing;
             Item.useTime = 15;
             Item.useAnimation = 15;
-            Item.damage = 80000;
+            Item.damage = calamity is null ? 80000 : 10000;
             Item.knockBack = 2f;
             Item.UseSound = SoundID.Item1 with { Pitch = -1f };
             Item.shoot = ModContent.ProjectileType<SOTM>();

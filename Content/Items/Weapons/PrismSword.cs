@@ -22,7 +22,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
 			Item.scale = 1f;
 			Item.channel = true;
             Item.rare = ItemRarityID.Red;            
-            Item.useStyle = ItemUseStyleID.Shoot;                        
+            Item.useStyle = ItemUseStyleID.Swing;                        
             Item.damage = 120; 
             Item.UseSound = SoundID.Item67;
 			Item.shoot = ModContent.ProjectileType<Projectiles.Held.PrismSword>();
@@ -60,17 +60,17 @@ namespace UniverseOfSwords.Content.Items.Weapons
 		public override void AddRecipes()
         {
             Recipe recipe = CreateRecipe();
-			recipe.AddIngredient(ItemID.LargeSapphire, 1);
-			recipe.AddIngredient(ItemID.LargeRuby, 1);
-			recipe.AddIngredient(ItemID.LargeEmerald, 1);
-			recipe.AddIngredient(ItemID.LargeTopaz, 1);
-			recipe.AddIngredient(ItemID.LargeAmethyst, 1);
-			recipe.AddIngredient(ItemID.LargeDiamond, 1);
+			recipe.AddIngredient(ItemID.LargeSapphire);
+			recipe.AddIngredient(ItemID.LargeRuby);
+			recipe.AddIngredient(ItemID.LargeEmerald);
+			recipe.AddIngredient(ItemID.LargeTopaz);
+			recipe.AddIngredient(ItemID.LargeAmethyst);
+			recipe.AddIngredient(ItemID.LargeDiamond);
 			recipe.AddIngredient(ItemID.CrystalShard, 50);
 			recipe.AddIngredient(ItemID.LifeCrystal, 3);
 			recipe.AddIngredient(ItemID.ManaCrystal, 3);
-			recipe.AddIngredient(ItemID.RainbowCrystalStaff, 1);
-			recipe.AddIngredient(ItemID.LastPrism, 1);
+			recipe.AddIngredient(ItemID.RainbowCrystalStaff);
+			recipe.AddIngredient(ItemID.LastPrism);
 			recipe.AddIngredient(ItemID.LunarBar, 10);
             recipe.AddTile(TileID.CrystalBall);			
             recipe.Register();

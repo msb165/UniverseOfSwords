@@ -16,8 +16,8 @@ namespace UniverseOfSwords.Content.Items.Weapons
 			Item.scale = 1.125f;
             Item.rare = ItemRarityID.White;            
             Item.useStyle = ItemUseStyleID.Swing;             
-            Item.useTime = 30;
-            Item.useAnimation = 30;           
+            Item.useTime = 20;
+            Item.useAnimation = 20;           
             Item.damage = 6; 
             Item.knockBack = 4.5f;
             Item.UseSound = SoundID.Item1;

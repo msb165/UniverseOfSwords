@@ -41,6 +41,11 @@ namespace UniverseOfSwords.Content.Items.Weapons
             }
         }
 
+        public override void MeleeEffects(Player player, Rectangle hitbox)
+        {
+            UniverseUtils.SpawnRotatedDust(player, DustID.IceTorch, 1.25f);
+        }
+
         public override void OnHitNPC(Player player, NPC target, NPC.HitInfo hit, int damageDone)
         {
             if (NPCID.Sets.CountsAsCritter[target.type] || target.immortal || !target.active)

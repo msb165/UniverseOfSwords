@@ -58,6 +58,12 @@ namespace UniverseOfSwords.Content.Projectiles.Held
                 Projectile.Kill();
             }
 
+            if (Projectile.soundDelay == 0f)
+            {
+                SoundEngine.PlaySound(SoundID.Item22 with { PitchVariance = 0.25f }, Projectile.position);
+                Projectile.soundDelay = 60;
+            }
+
             if (Main.myPlayer == Projectile.owner)
             {
                 foreach (Projectile proj in Main.ActiveProjectiles)

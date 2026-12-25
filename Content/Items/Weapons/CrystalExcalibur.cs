@@ -74,9 +74,9 @@ namespace UniverseOfSwords.Content.Items.Weapons
         public override void AddRecipes()
         {
             Recipe recipe = CreateRecipe();
-            recipe.AddIngredient(null, "OmegaExcalibur");
-            recipe.AddIngredient(null, "AlphaExcalibur");
-            recipe.AddIngredient(null, "AncientKatana");
+            recipe.AddIngredient(ModContent.ItemType<OmegaExcalibur>());
+            recipe.AddIngredient(ModContent.ItemType<AlphaExcalibur>());
+            recipe.AddIngredient(ModContent.ItemType<AncientKatana>());
             recipe.AddIngredient(ItemID.CrystalShard, 20);
             recipe.AddIngredient(ItemID.PixieDust, 15);
             recipe.AddIngredient(ItemID.SoulofNight, 10);
@@ -84,7 +84,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
             recipe.AddIngredient(ItemID.DarkShard);
             recipe.AddIngredient(ItemID.LightShard);
             recipe.AddIngredient(ModContent.ItemType<MartianSaucerCore>());
-            recipe.AddIngredient(null, "Orichalcon");
+            recipe.AddIngredient(ModContent.ItemType<Orichalcon>());
             recipe.AddIngredient(ModContent.ItemType<UpgradeMatter>(), 150);
             recipe.AddTile(TileID.MythrilAnvil);
             recipe.Register();

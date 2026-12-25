@@ -5,6 +5,7 @@ using Terraria.ModLoader;
 using UniverseOfSwords.Buffs;
 using UniverseOfSwords.Common;
 using UniverseOfSwords.Common.GlobalItems;
+using UniverseOfSwords.Content.Dusts;
 using UniverseOfSwords.Content.Projectiles.Common;
 using UniverseOfSwords.Utilities;
 
@@ -45,7 +46,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
                 {
                     rotation -= MathHelper.PiOver2 * player.gravDir;
                 }
-                Dust dust = Dust.NewDustPerfect(player.Center + rotation.ToRotationVector2() * 80f * Item.scale, DustID.Clentaminator_Green, Vector2.Zero, Alpha: 127, newColor: default, Scale: 1f);
+                Dust dust = Dust.NewDustPerfect(player.Center + rotation.ToRotationVector2() * 80f * Item.scale, ModContent.DustType<GlowDust>(), Vector2.Zero, Alpha: 127, newColor: Color.Green, Scale: 1f);
                 dust.noGravity = true;
                 dust.velocity = Main.rand.NextVector2Circular(2f, 4f) - Vector2.UnitY;
                 dust.velocity = dust.velocity.RotatedBy(-player.itemRotation * player.gravDir);

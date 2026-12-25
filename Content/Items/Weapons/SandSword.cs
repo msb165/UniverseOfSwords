@@ -9,15 +9,15 @@ namespace UniverseOfSwords.Content.Items.Weapons
     {
         public override void SetDefaults()
         { 
-            Item.width = 36;
-            Item.height = 36;
-            Item.scale = 1.1f;
+            Item.width = 18;
+            Item.height = 18;
+            Item.scale = 1.25f;
             Item.rare = ItemRarityID.White;            
             Item.useStyle = ItemUseStyleID.Swing;             
-            Item.useTime = 30;
-            Item.useAnimation = 30;           
+            Item.useTime = 20;
+            Item.useAnimation = 20;           
             Item.damage = 7; 
-            Item.knockBack = 2.4F;
+            Item.knockBack = 3f;
             Item.UseSound = SoundID.Item1;
             Item.value = 150;			
             Item.autoReuse = false; 
@@ -26,7 +26,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
 		
 		public override void MeleeEffects(Player player, Rectangle hitbox)
 		{
-			if (Main.rand.Next(3) == 0)
+			if (Main.rand.NextBool(3))
 			{
                 int dust = Dust.NewDust(new Vector2(hitbox.X, hitbox.Y), hitbox.Width, hitbox.Height, DustID.Gold, 0f, 0f, 100, default, 2f);
                 Main.dust[dust].noGravity = true;

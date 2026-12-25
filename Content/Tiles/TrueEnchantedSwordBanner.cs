@@ -4,6 +4,5 @@ namespace UniverseOfSwords.Content.Tiles
 {
     public class TrueEnchantedSwordBanner : ModBannerTile
     {
-
     }
 }

@@ -1,7 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Runtime.CompilerServices;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.ItemDropRules;
@@ -128,9 +126,29 @@ namespace UniverseOfSwords.Content.NPCs
             }
         }
 
+        public override void HitEffect(NPC.HitInfo hit)
+        {
+            if (NPC.life <= 0)
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    Gore gore = Gore.NewGoreDirect(NPC.GetSource_Death(), new Vector2(NPC.position.X, NPC.Center.Y - 10f), new Vector2(Main.rand.Next(-2, 3), Main.rand.Next(-2, 3)), 61, NPC.scale);
+                    gore.velocity *= 0.5f;
+                }
+            }
+            if (NPC.life > 0)
+            {
+                for (int i = 0; i < hit.Damage / NPC.lifeMax * 50.0; i++)
+                {
+                    Dust dust = Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, DustID.Smoke, Scale: 1.5f);
+                    dust.noGravity = true;
+                }
+            }
+        }
+
         public override void ModifyNPCLoot(NPCLoot npcLoot) => npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SkullOfFury>(), 10));
 
-        public override float SpawnChance(NPCSpawnInfo spawnInfo) => (spawnInfo.Player.ZoneHallow && (NPC.downedMechBoss1 && NPC.downedMechBoss2 && NPC.downedMechBoss3)) ? 0.2f : 0f;
+        public override float SpawnChance(NPCSpawnInfo spawnInfo) => (spawnInfo.Player.ZoneHallow && (NPC.downedMechBoss1 && NPC.downedMechBoss2 && NPC.downedMechBoss3)) ? 0.1f : 0f;
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {

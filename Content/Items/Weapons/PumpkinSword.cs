@@ -2,6 +2,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using UniverseOfSwords.Common;
 
 namespace UniverseOfSwords.Content.Items.Weapons
 {
@@ -9,8 +10,8 @@ namespace UniverseOfSwords.Content.Items.Weapons
     {
         public override void SetDefaults()
         { 
-            Item.width = 64;
-            Item.height = 64; 
+            Item.width = 32;
+            Item.height = 32; 
 			Item.scale = 1.125f;
             Item.rare = ItemRarityID.Blue;            
             Item.useStyle = ItemUseStyleID.Swing;             
@@ -22,14 +23,14 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.value = Item.sellPrice(silver: 18);
             Item.autoReuse = false; 
             Item.DamageType = DamageClass.Melee;
-	    }
-		
-		public override void UseStyle(Player player, Rectangle heldItemFrame)
-        {
-            player.itemLocation.Y -= 1f * player.gravDir;
-		}
-        
-		public override void AddRecipes()
+            Item.holdStyle = 0;
+        }
+
+        public override void HoldItem(Player player) => Item.holdStyle = ModContent.GetInstance<UniverseConfig>().enableHoldStyle ? 999 : 0;
+
+        public override void UseStyle(Player player, Rectangle heldItemFrame) => player.itemLocation.Y -= 1f * player.gravDir;
+
+        public override void AddRecipes()
 	    {
             Recipe recipe = CreateRecipe();
 			recipe.AddIngredient(ItemID.Pumpkin, 15);

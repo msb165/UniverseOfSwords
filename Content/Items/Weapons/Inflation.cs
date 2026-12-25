@@ -85,7 +85,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
                 .AddIngredient(ItemID.GoldCoin, 2000)
                 .AddIngredient(ItemID.GoldenCrate, 10)
                 .AddIngredient(ItemID.GoldBrick, 1000)
-                .AddIngredient(ItemID.GoldBroadsword, 10)
+                .AddIngredient(ItemID.GoldBroadsword)
                 .AddIngredient(ItemID.GoldBar, 500)
                 .AddTile(TileID.Anvils)
                 .Register();
@@ -93,7 +93,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
                 .AddIngredient(ItemID.GoldCoin, 2000)
                 .AddIngredient(ItemID.GoldenCrateHard, 10)
                 .AddIngredient(ItemID.PlatinumBrick, 1000)
-                .AddIngredient(ItemID.PlatinumBroadsword, 10)
+                .AddIngredient(ItemID.PlatinumBroadsword)
                 .AddIngredient(ItemID.PlatinumBar, 500)
                 .AddTile(TileID.Anvils)
                 .Register();

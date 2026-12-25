@@ -24,11 +24,11 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.useTime = 40;
             Item.useAnimation = 40;           
             Item.damage = 150;
+            Item.DamageType = DamageClass.Melee;
             Item.knockBack = 7f;
             Item.UseSound = SoundID.Item1;
             Item.value = Item.sellPrice(gold: 1, silver: 45);			
             Item.autoReuse = true; 
-            Item.DamageType = DamageClass.Melee;
             Item.holdStyle = 0;
         }
 
@@ -45,10 +45,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
             }
         }
 
-        public override void UseStyle(Player player, Rectangle heldItemFrame)
-        {
-            player.itemLocation = player.Center;
-        }
+        public override void UseStyle(Player player, Rectangle heldItemFrame) => player.itemLocation = player.Center;
 
         public override void OnHitNPC(Player player, NPC target, NPC.HitInfo hit, int damageDone)
         {

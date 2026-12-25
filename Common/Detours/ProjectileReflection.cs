@@ -1,9 +1,15 @@
 ﻿using Microsoft.Xna.Framework;
+using MonoMod.Cil;
+using System;
+using System.IO;
+using System.Linq;
+using System.Windows.Forms;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using UniverseOfSwords.Common.GlobalItems;
+using UniverseOfSwords.Content.Items.Weapons;
 
 namespace UniverseOfSwords.Common.Detours
 {

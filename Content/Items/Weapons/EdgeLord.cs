@@ -36,10 +36,12 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.DamageType = DamageClass.Melee;
             Item.noMelee = true;
             Item.holdStyle = 0;
+            Item.flame = true;
         }
 
         public override void HoldItem(Player player)
         {
+            Item.flame = ModContent.GetInstance<UniverseConfig>().glowEffects;
             Item.holdStyle = ModContent.GetInstance<UniverseConfig>().enableHoldStyle ? 999 : 0;
         }
 

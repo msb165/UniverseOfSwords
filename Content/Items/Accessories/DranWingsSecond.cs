@@ -1,17 +1,19 @@
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using UniverseOfSwords.Content.Items.Materials;
 using UniverseOfSwords.Content.Items.Placeable;
 
-namespace UniverseOfSwords.Content.Items
+namespace UniverseOfSwords.Content.Items.Accessories
 {
     [AutoloadEquip(EquipType.Wings)]
-    public class DranWings : ModItem
+    public class DranWingsSecond : ModItem
     {
         public override void SetStaticDefaults()
         {
+            // DisplayName.SetDefault("Dran Wings");
             /* Tooltip.SetDefault("10 seconds fly time"
-                + "\nHigh acceleration"
+                + "\nUltimate acceleration"
                 + "\nGreat speed"
                 + "\nAllows ability to dash"
                 + "\n20% increased movement speed"
@@ -22,8 +24,8 @@ namespace UniverseOfSwords.Content.Items
 
         public override void SetDefaults()
         {
-            Item.width = 78;
-            Item.height = 54;
+            Item.width = 36;
+            Item.height = 56;
             Item.value = Item.sellPrice(platinum: 1);
             Item.rare = ItemRarityID.Red;
             Item.accessory = true;
@@ -33,8 +35,9 @@ namespace UniverseOfSwords.Content.Items
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.wingTimeMax = 550;
-            player.dash = 1;
             player.statLifeMax2 += 250;
+            player.dash = 1;
+            player.moveSpeed += 0.20f;
             player.moveSpeed += 0.20f;
             player.GetDamage(DamageClass.Melee) += 0.20f;
             player.GetDamage(DamageClass.Magic) += 0.20f;
@@ -59,7 +62,7 @@ namespace UniverseOfSwords.Content.Items
             speed = 15f;
             acceleration *= 10.0f;
         }
-        
+
         public override void AddRecipes()
         {
             Mod calamity = UniverseOfSwords.Instance.CalamityMod;
@@ -73,15 +76,15 @@ namespace UniverseOfSwords.Content.Items
             }
             if (calamity is not null)
             {
-                recipe.AddIngredient(calamity.Find<ModItem>("AshesofAnnihilation"), 4);
+                recipe.AddIngredient(calamity.Find<ModItem>("ExoPrism"), 4);
             }
-            recipe.AddIngredient(ItemID.DD2PetDragon, 1);
+            recipe.AddIngredient(ItemID.DD2PetDragon);
             recipe.AddIngredient(ItemID.SoulofFlight, 40);
             recipe.AddIngredient(ModContent.ItemType<BlackBar>(), 15);
-            recipe.AddIngredient(null, "LunarOrb", 6);
-            recipe.AddIngredient(null, "HaloOfHorrors", 1);
-            recipe.AddIngredient(ItemID.WingsVortex, 1);
-            recipe.AddIngredient(ItemID.WingsNebula, 1);
+            recipe.AddIngredient(ModContent.ItemType<LunarOrb>(), 6);
+            recipe.AddIngredient(ItemID.WingsVortex);
+            recipe.AddIngredient(ItemID.WingsNebula);
+            recipe.AddIngredient(ItemID.WingsSolar);
             recipe.AddTile(TileID.LunarCraftingStation);
             recipe.Register();
         }

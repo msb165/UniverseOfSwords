@@ -11,11 +11,6 @@ namespace UniverseOfSwords.Content.Items.Weapons
 {
     public class Golem : ModItem
     {
-        public override void SetStaticDefaults()
-        {
-            // Tooltip.SetDefault("Ancient sword that was inside Golems body");
-        }
-
         public override void SetDefaults()
         {
             Item.width = 34;
@@ -35,10 +30,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.DamageType = DamageClass.Melee;
         }
 
-        public override void HoldItem(Player player)
-        {
-            Item.holdStyle = ModContent.GetInstance<UniverseConfig>().enableHoldStyle ? 999 : 0;
-        }
+        public override void HoldItem(Player player) => Item.holdStyle = ModContent.GetInstance<UniverseConfig>().enableHoldStyle ? 999 : 0;
 
         public override void HoldStyle(Player player, Rectangle heldItemFrame)
         {
@@ -48,10 +40,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
             }
         }
 
-        public override void MeleeEffects(Player player, Rectangle hitbox)
-        {
-            UniverseUtils.SpawnRotatedDust(player, DustID.Lihzahrd, 1f);
-        }
+        public override void MeleeEffects(Player player, Rectangle hitbox) => UniverseUtils.SpawnRotatedDust(player, DustID.Lihzahrd, 1f);
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) => false;
 
@@ -62,20 +51,11 @@ namespace UniverseOfSwords.Content.Items.Weapons
                 return;
             }
             target.AddBuff(BuffID.Oiled, 300);
-            /*            for (int j = 0; j < 3; j++)
-                        {
-                            Vector2 spawnPos = (Main.MouseWorld - player.Center).SafeNormalize(Vector2.UnitY) * 40f;
-                            float offset = j * (3f - 1f) / 2f;
-                            Vector2 spawnOffset = spawnPos.RotatedBy(offset * MathHelper.TwoPi / 3f);
-                            Vector2 spawnVel = Vector2.Normalize(Main.MouseWorld - player.Center - spawnOffset);
-                            Projectile.NewProjectile(target.GetSource_OnHit(target), player.Center + spawnOffset - Vector2.UnitY * 12f, spawnVel * Item.shootSpeed, Item.shoot, Item.damage, Item.knockBack, player.whoAmI);
-                        }*/
-
             for (int j = 0; j < 4; j++)
             {
                 Vector2 spawnPos = player.Center - Vector2.UnitY * 12f;
                 Vector2 newVel = (target.Center - spawnPos).SafeNormalize(Vector2.UnitY) * Item.shootSpeed;
-                Projectile.NewProjectile(target.GetSource_OnHit(target), player.Center - Vector2.UnitY * 12f, newVel.RotatedByRandom(MathHelper.ToRadians(25f)), Item.shoot, Item.damage, Item.knockBack, player.whoAmI);
+                Projectile.NewProjectile(target.GetSource_OnHit(target), player.Center - Vector2.UnitY * 12f, newVel.RotatedByRandom(MathHelper.ToRadians(25f)), Item.shoot, Item.damage, Item.knockBack, player.whoAmI, ai1: 1f);
             }
         }
     }

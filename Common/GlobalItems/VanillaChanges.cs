@@ -43,6 +43,7 @@ namespace UniverseOfSwords.Common.GlobalItems
                     case ItemID.BloodButcherer:
                     case ItemID.LightsBane:
                     case ItemID.BeamSword:
+                    case ItemID.AntlionMandible:
                         entity.scale = 1.25f;
                         break;
                     case ItemID.ScourgeoftheCorruptor:
@@ -89,6 +90,9 @@ namespace UniverseOfSwords.Common.GlobalItems
                     case ItemID.AdamantiteSword:
                         UniverseUtils.SpawnRotatedDust(player, DustID.Clentaminator_Red, start: (int)(15 * item.scale), end: (int)(90 * item.scale));
                         break;
+                    case ItemID.MythrilSword:
+                        UniverseUtils.SpawnRotatedDust(player, DustID.Mythril, start: (int)(15 * item.scale), end: (int)(80 * item.scale), alpha: 200, color: Color.White with { A = 0 });
+                        break;
                     case ItemID.Seedler:
                         UniverseUtils.SpawnRotatedDust(player, DustID.JungleSpore, start: (int)(14 * item.scale), end: (int)(92 * item.scale));
                         break;
@@ -108,66 +112,25 @@ namespace UniverseOfSwords.Common.GlobalItems
         public override void UseStyle(Item item, Player player, Rectangle heldItemFrame)
         {
             return;
-            if (item.useStyle == ItemUseStyleID.Swing)
+            if (item.useStyle == ItemUseStyleID.Swing && item.DamageType == DamageClass.Melee && !item.noMelee && !item.noUseGraphic)
             {
-                if (item.type > -1 && Item.claw[item.type])
+                player.itemRotation = (Main.MouseWorld - player.Center).ToRotation() + MathHelper.PiOver2 - MathHelper.PiOver4 + (player.itemAnimation / (float)player.itemAnimationMax - 0.5f) * -player.direction * 3.5f - player.direction * 0.3f;
+                player.itemLocation = player.Center + player.itemRotation.ToRotationVector2() * 4f;
+
+                if (player.direction == -1)
                 {
-                    if (player.itemAnimation < player.itemAnimationMax * 0.333)
-                    {
-                        player.itemLocation.X = player.Center.X + (heldItemFrame.Width * 0.5f - 10f) * player.direction;
-                        player.itemLocation.Y = player.position.Y + 26f;
-                    }
-                    else if (player.itemAnimation < player.itemAnimationMax * 0.666)
-                    {
-                        float offset = 8f;
-                        player.itemLocation.X = player.Center.X + (heldItemFrame.Width * 0.5f - offset) * player.direction;
-                        offset = 24f;
-                        player.itemLocation.Y = player.position.Y + offset;
-                    }
-                    else
-                    {
-                        float offset = 6f;
-                        player.itemLocation.X = player.Center.X - (heldItemFrame.Width * 0.5f - offset) * player.direction;
-                        offset = 20f;
-                        player.itemLocation.Y = player.position.Y + offset;
-                    }
-                    player.itemRotation = (player.itemAnimation / (float)player.itemAnimationMax - 0.5f) * -player.direction * 3.5f - player.direction * 0.3f;
+                    player.itemRotation += MathHelper.PiOver2 - MathHelper.PiOver4;
                 }
-                else
-                {
-                    float progress = player.itemAnimation / (float)player.itemAnimationMax + 0.5f;
-                    item.alpha = (int)MathHelper.Lerp(0, 255, 1f - progress);
-                    //Main.NewText(player.itemAnimation / (float)player.itemAnimationMax);
-                    if (player.direction == -1)
-                    {
-                        //progress -= MathHelper.PiOver4;
-                    }
-                    player.itemRotation = (player.itemAnimation / (float)player.itemAnimationMax - 0.5f) * -player.direction * 3.5f - player.direction * 0.3f;
-                    //player.itemRotation *= progress;
-                    //player.itemRotation += MathHelper.PiOver4;
-                    //if (player.direction == -1)
-                    //{
-                    //    player.itemRotation -= MathHelper.PiOver2;
-                    //}
-                    float rotation = player.itemRotation;
-                    if (player.direction == -1)
-                    {
-                        rotation -= MathHelper.PiOver2 + MathHelper.PiOver4;
-                    }
-                    player.itemLocation = player.Center + rotation.ToRotationVector2() * 8.5f;
-                    if (player.direction == 1)
-                    {
-                        player.itemLocation -= new Vector2(3f * player.direction, 3f);
-                    }
-                }
-                if (player.gravDir == -1f)
-                {
-                    player.itemRotation = -player.itemRotation;
-                    player.itemLocation.Y = player.position.Y + player.height + (player.position.Y - player.itemLocation.Y);
-                }
+                player.FlipItemLocationAndRotationForGravity();
             }
         }
 
+        public override void UseItemHitbox(Item item, Player player, ref Rectangle hitbox, ref bool noHitbox)
+        {
+            if (item.useStyle == ItemUseStyleID.Swing && item.DamageType == DamageClass.Melee && !item.noMelee && !item.noUseGraphic)
+            {
+            }
+        }
 
         public override void OnHitNPC(Item item, Player player, NPC target, NPC.HitInfo hit, int damageDone)
         {
@@ -213,7 +176,9 @@ namespace UniverseOfSwords.Common.GlobalItems
                         Projectile.NewProjectileDirect(target.GetSource_OnHit(target), player.Center, Vector2.Normalize(target.Center - player.Center) * item.shootSpeed, item.shoot, item.damage, item.knockBack, player.whoAmI);
                         break;
                     case ItemID.PearlwoodSword:
-                        Projectile.NewProjectileDirect(target.GetSource_OnHit(target), player.Center, Vector2.Normalize(target.Center - player.Center) * 4f, ModContent.ProjectileType<PearlwoodProj>(), item.damage, item.knockBack, player.whoAmI);
+                    case ItemID.MythrilSword:
+                        int shootType = item.type == ItemID.PearlwoodSword ? ModContent.ProjectileType<PearlwoodProj>() : ModContent.ProjectileType<MythrilBolt>();
+                        Projectile.NewProjectileDirect(target.GetSource_OnHit(target), player.Center, Vector2.Normalize(target.Center - player.Center) * 6f, shootType, item.damage, item.knockBack, player.whoAmI);
                         break;
                 }
             }

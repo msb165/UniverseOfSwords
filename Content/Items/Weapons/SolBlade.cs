@@ -19,8 +19,8 @@ namespace UniverseOfSwords.Content.Items.Weapons
 
         public override void SetDefaults()
         {
-            Item.width = 43;
-            Item.height = 43;
+            Item.width = 36;
+            Item.height = 36;
             Item.rare = ItemRarityID.Red;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.useTime = 30;
@@ -30,21 +30,21 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.UseSound = SoundID.Item70;
             Item.shootSpeed = 5f;
             Item.shoot = ModContent.ProjectileType<Armageddon>();
+            Item.scale = 1.25f;
             Item.value = Item.sellPrice(gold: 10);
             Item.autoReuse = true;
             Item.DamageType = DamageClass.Melee;
             Item.holdStyle = 0;
+            Item.flame = true;
         }
 
         public override void HoldItem(Player player)
         {
+            Item.flame = ModContent.GetInstance<UniverseConfig>().glowEffects;
             Item.holdStyle = ModContent.GetInstance<UniverseConfig>().enableHoldStyle ? 999 : 0;
         }
 
-        public override void UseStyle(Player player, Rectangle heldItemFrame)
-        {
-            player.itemLocation = player.Center;
-        }
+        public override void UseStyle(Player player, Rectangle heldItemFrame) => player.itemLocation = player.Center;
 
         public override void HoldStyle(Player player, Rectangle heldItemFrame)
         {
@@ -65,11 +65,11 @@ namespace UniverseOfSwords.Content.Items.Weapons
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            int numberProjectiles = 1 + Main.rand.Next(4); // 4 or 5 shots
+            int numberProjectiles = 1 + Main.rand.Next(3);
             for (int i = 0; i < numberProjectiles; i++)
             {
                 Vector2 perturbedSpeed = velocity.RotatedByRandom(MathHelper.ToRadians(40f));
-                Projectile.NewProjectile(source, position + perturbedSpeed * 4f, perturbedSpeed * Main.rand.NextFloat(0.8f, 1.25f), type, damage / numberProjectiles, knockback, player.whoAmI);
+                Projectile.NewProjectile(source, position + perturbedSpeed * 4f, perturbedSpeed * Main.rand.NextFloat(0.8f, 1.25f), type, damage / numberProjectiles, knockback, player.whoAmI, ai1: 1f);
             }
             return false;
         }

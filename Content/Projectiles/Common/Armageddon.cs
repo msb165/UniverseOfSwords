@@ -33,10 +33,6 @@ namespace UniverseOfSwords.Content.Projectiles.Common
 
         public override void AI()
         {
-            if (Projectile.velocity.Length() > 6f)
-            {
-                Projectile.velocity *= 0.94f;
-            }
             if (Main.rand.NextBool(2))
             {
                 Dust dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Flare);
@@ -44,8 +40,16 @@ namespace UniverseOfSwords.Content.Projectiles.Common
                 dust.scale = 2f;
             }
             Projectile.rotation += 0.3f * Projectile.direction;
-            KeepProjectileCloseToPlayer();
-            Projectile.VampireKnivesAI(ai: 0, 20f);
+            if (Projectile.ai[1] == 1f)
+            {
+                KeepProjectileCloseToPlayer();
+                Projectile.VampireKnivesAI(ai: 0, 20f);
+
+                if (Projectile.velocity.Length() > 6f)
+                {
+                    Projectile.velocity *= 0.94f;
+                }
+            }
         }
 
         public void KeepProjectileCloseToPlayer()
@@ -126,16 +130,13 @@ namespace UniverseOfSwords.Content.Projectiles.Common
         {
             for (int k = 0; k < 20; k++)
             {
-                Dust.NewDust(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, DustID.Flare, Projectile.oldVelocity.X * 0.5f, Projectile.oldVelocity.Y * 0.5f);
-                Dust.NewDust(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, DustID.Flare, Projectile.oldVelocity.X * 0.10f, Projectile.oldVelocity.Y * 0.10f);
+                Dust dust = Dust.NewDustDirect(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, DustID.Flare, Projectile.oldVelocity.X * 0.5f, Projectile.oldVelocity.Y * 0.5f);
+                dust.noGravity = true;
+                Dust dust2 = Dust.NewDustDirect(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, DustID.Flare, Projectile.oldVelocity.X * 0.5f, Projectile.oldVelocity.Y * 0.5f);
+                dust2.noGravity = true;
             }
 
             SoundEngine.PlaySound(SoundID.Dig, Projectile.position);
-        }
-
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            target.AddBuff(BuffID.Daybreak, 500);
         }
 
         public override bool PreDraw(ref Color lightColor)

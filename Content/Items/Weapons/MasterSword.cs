@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using UniverseOfSwords.Common;
@@ -16,8 +17,8 @@ namespace UniverseOfSwords.Content.Items.Weapons
 
         public override void SetDefaults()
         {
-            Item.width = 64;
-            Item.height = 64;
+            Item.width = 36;
+            Item.height = 36;
             Item.scale = 1.25f;
             Item.rare = ItemRarityID.Orange;
             Item.useStyle = ItemUseStyleID.Swing;
@@ -25,7 +26,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.useAnimation = 22;
             Item.damage = 25;
             Item.knockBack = 5f;
-            Item.UseSound = SoundID.Item1;
+            Item.UseSound = new SoundStyle(UniverseUtils.SoundsPath + "Item/swing_sound1");
             Item.value = Item.sellPrice(silver: 45);
             Item.autoReuse = true;
             Item.DamageType = DamageClass.Melee;

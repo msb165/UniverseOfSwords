@@ -30,6 +30,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.value = Item.sellPrice(gold: 50);
             Item.scale = 1.25f;
             Item.holdStyle = 0;
+            Item.flame = true;
         }
 
         public override void HoldItem(Player player) => Item.holdStyle = ModContent.GetInstance<UniverseConfig>().enableHoldStyle ? 999 : 0;
@@ -50,13 +51,12 @@ namespace UniverseOfSwords.Content.Items.Weapons
 
         public override void OnHitNPC(Player player, NPC target, NPC.HitInfo hit, int damageDone)
         {
-            if (NPCID.Sets.CountsAsCritter[target.type] || target.immortal || !target.active)
+            if (UniverseUtils.IsAValidTarget(target))
             {
-                return;
-            }
-            for (int i = 0; i < 3; i++) //Replace 2 with number of projectiles
-            {
-                Projectile.NewProjectile(target.GetSource_OnHit(target), player.MountedCenter, (-Vector2.UnitY * 10f).RotatedBy(i * MathHelper.TwoPi / 10f), ModContent.ProjectileType<RevenantProj>(), Item.damage, Item.knockBack, player.whoAmI);
+                for (int i = 0; i < 3; i++)
+                {
+                    Projectile.NewProjectile(target.GetSource_OnHit(target), player.MountedCenter, (-Vector2.UnitY * 10f).RotatedBy(i * MathHelper.TwoPi / 10f), ModContent.ProjectileType<RevenantProj>(), Item.damage, Item.knockBack, player.whoAmI);
+                }
             }
         }
     }

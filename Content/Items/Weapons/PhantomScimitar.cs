@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using UniverseOfSwords.Common;
@@ -19,21 +20,26 @@ namespace UniverseOfSwords.Content.Items.Weapons
         {
             Item.width = 48;
             Item.height = 56;
-            Item.scale = 1.125f;
+            Item.scale = 1.25f;
             Item.rare = ItemRarityID.LightPurple;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.useTime = 20;
             Item.useAnimation = 20;
             Item.damage = 40;
             Item.knockBack = 7f;
-            Item.UseSound = SoundID.Item104;
+            Item.UseSound = new SoundStyle(UniverseUtils.SoundsPath + "Item/Ghost");
             Item.value = Item.sellPrice(gold: 3);
             Item.autoReuse = true;
             Item.DamageType = DamageClass.Melee;
             Item.holdStyle = 0;
+            Item.flame = true;
         }
 
-        public override void HoldItem(Player player) => Item.holdStyle = ModContent.GetInstance<UniverseConfig>().enableHoldStyle ? 999 : 0;
+        public override void HoldItem(Player player)
+        {
+            Item.flame = ModContent.GetInstance<UniverseConfig>().glowEffects;
+            Item.holdStyle = ModContent.GetInstance<UniverseConfig>().enableHoldStyle ? 999 : 0;
+        }
 
         public override void HoldStyle(Player player, Rectangle heldItemFrame)
         {

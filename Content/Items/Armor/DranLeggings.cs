@@ -51,7 +51,6 @@ namespace UniverseOfSwords.Content.Items.Armor
                 recipe.AddIngredient(calamity.Find<ModItem>("AshesofAnnihilation"), 5);
             }
             recipe.AddIngredient(ModContent.ItemType<BlackBar>(), 15);
-            recipe.AddIngredient(null, "HaloOfHorrors", 1);
             recipe.AddIngredient(null, "BlueDamascusLeggings", 1);
             recipe.AddIngredient(null, "GreenDamascusLeggings", 1);
             recipe.AddIngredient(null, "RedDamascusLeggings", 1);

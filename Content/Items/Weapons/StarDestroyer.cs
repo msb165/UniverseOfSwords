@@ -27,7 +27,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.useStyle = ItemUseStyleID.Swing;
             Item.useTime = 10;
             Item.useAnimation = 10;
-            Item.damage = 100;
+            Item.damage = 95;
             Item.knockBack = 4.5f;
             Item.UseSound = SoundID.Item88;
             Item.value = Item.sellPrice(gold: 2);
@@ -82,6 +82,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
                 .AddIngredient(ItemID.FragmentStardust, 5)
                 .AddIngredient(ModContent.ItemType<UpgradeMatter>(), 50)
                 .AddIngredient(ModContent.ItemType<LunarOrb>())
+                .AddIngredient(ModContent.ItemType<Saphira>())
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();
         }

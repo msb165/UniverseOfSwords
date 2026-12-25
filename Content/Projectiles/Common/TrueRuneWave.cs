@@ -99,7 +99,6 @@ namespace UniverseOfSwords.Content.Projectiles.Common
             int startY = frameHeight * Projectile.frame;
             Rectangle sourceRectangle = new(0, startY, texture.Width, frameHeight);
             Vector2 drawOrigin = sourceRectangle.Size() / 2f;
-            float num150 = 10f;
             SpriteEffects dir = Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
             Color trailColor = outlineColor * Projectile.Opacity;
 

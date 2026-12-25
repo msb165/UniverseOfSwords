@@ -17,9 +17,9 @@ namespace UniverseOfSwords.Content.Items.Weapons
 
         public override void SetDefaults()
         {
-            Item.width = 80;
-            Item.height = 80;
-            Item.scale = 1f;
+            Item.width = 68;
+            Item.height = 68;
+            Item.scale = 2f;
             Item.rare = ItemRarityID.Red;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.useTime = 23;

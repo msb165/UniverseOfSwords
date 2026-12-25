@@ -5,14 +5,11 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UniverseOfSwords.Utilities;
 
 namespace UniverseOfSwords.Content.Projectiles.Base
 {
-    public class BaseShortSword : ModProjectile
+    public abstract class BaseShortSword : ModProjectile
     {
-        public override string Texture => $"{UniverseUtils.VanillaTexturesPath}Projectile_{ProjectileID.CopperShortswordStab}";
-
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.AllowsContactDamageFromJellyfish[Type] = true;

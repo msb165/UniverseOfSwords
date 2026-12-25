@@ -3,7 +3,6 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using UniverseOfSwords.Content.Items.Materials;
 
 namespace UniverseOfSwords.Content.Items.Weapons
 {

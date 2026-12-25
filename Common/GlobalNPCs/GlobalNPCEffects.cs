@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -9,13 +10,14 @@ namespace UniverseOfSwords.Common.GlobalNPCs
     {
         public override bool InstancePerEntity => true;
 
-        public bool eBlaze, slow, sVenom;
+        public bool eBlaze, slow, sVenom, stunned;
 
         public override void ResetEffects(NPC npc)
         {
             eBlaze = false;
             slow = false;
             sVenom = false;
+            stunned = false;
         }
 
         public override void ModifyIncomingHit(NPC npc, ref NPC.HitModifiers modifiers)
@@ -59,6 +61,32 @@ namespace UniverseOfSwords.Common.GlobalNPCs
             }
         }
 
+        readonly int[] disallowedEnemies =
+        [
+            NPCID.SkeletronHead,
+            NPCID.SkeletronPrime,
+            NPCID.Pumpking
+        ];
+
+        public override bool PreAI(NPC npc)
+        {
+            if (stunned)
+            {
+                if (npc.velocity.Length() != 0f)
+                {
+                    npc.velocity = Vector2.Zero;
+                }
+                if (disallowedEnemies.Contains(npc.type))
+                {
+                    return false;
+                }
+                npc.ai[0] = 0f;
+                npc.ai[1] = 0f;
+                return false;
+            }
+            return true;
+        }
+
         public override void PostAI(NPC npc)
         {
             if (slow)
@@ -72,6 +100,17 @@ namespace UniverseOfSwords.Common.GlobalNPCs
             if (slow)
             {
                 drawColor = Color.DarkGray;
+            }
+            if (stunned)
+            {
+                for (int i = 0; i < 2; i++)
+                {
+                    Vector2 newSpeed = Vector2.Normalize(Utils.RandomVector2(Main.rand, -100f, 101f)) * Main.rand.Next(3, 9);
+                    Dust dust = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.Electric, npc.velocity.X * 0.4f, npc.velocity.Y * 0.4f, 100, default, Main.rand.NextFloat(0.85f, 1.1f));
+                    dust.noGravity = true;
+                    dust.position = npc.Center + newSpeed;
+                    dust.velocity = newSpeed;
+                }
             }
             if (sVenom)
             {

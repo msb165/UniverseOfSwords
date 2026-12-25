@@ -113,7 +113,6 @@ namespace UniverseOfSwords.Content.NPCs
             shop.Add(ModContent.ItemType<InnosWrath>(), Condition.DownedCultist)
                 .Add(ModContent.ItemType<MasterSword>(), Condition.DownedEyeOfCthulhu)
                 .Add(ModContent.ItemType<NordMead>(), Condition.DownedSkeletron)
-                .Add(ModContent.ItemType<MagicSword>(), Condition.DownedSkeletron)
                 .Add(ModContent.ItemType<VugarMutater>(), Condition.DownedPlantera)
                 .Add(ModContent.ItemType<BarbarianSword>())
                 .Add(ModContent.ItemType<CalculatorSword>())

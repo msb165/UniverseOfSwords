@@ -42,9 +42,6 @@ namespace UniverseOfSwords.Content.Items.Weapons
             }
         }
 
-        public override void UseStyle(Player player, Rectangle heldItemFrame)
-        {
-            player.itemLocation.Y -= 1f * player.gravDir;
-		}	
+        public override void UseStyle(Player player, Rectangle heldItemFrame) => player.itemLocation.Y -= 1f * player.gravDir;
     }
 }

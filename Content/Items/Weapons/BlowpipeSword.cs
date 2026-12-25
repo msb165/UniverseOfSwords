@@ -15,15 +15,15 @@ namespace UniverseOfSwords.Content.Items.Weapons
 
         public override void SetDefaults()
         {
-            Item.width = 38;
-            Item.height = 36;
+            Item.width = 24;
+            Item.height = 24;
             Item.scale = 1.25f;
             Item.rare = ItemRarityID.Green;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.useTime = 36;
             Item.useAnimation = 23;
             Item.damage = 16;
-            Item.knockBack = 3.5F;
+            Item.knockBack = 3.5f;
             Item.UseSound = SoundID.Item17;
             Item.shoot = ModContent.ProjectileType<Seed>();
             Item.shootSpeed = 3f;

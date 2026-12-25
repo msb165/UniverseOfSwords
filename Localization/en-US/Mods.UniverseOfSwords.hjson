@@ -51,6 +51,11 @@ Buffs: {
 		DisplayName: Super Venom
 		Description: ""
 	}
+
+	Stunned: {
+		DisplayName: Stunned
+		Description: ""
+	}
 }
 
 Items: {
@@ -532,7 +537,7 @@ Items: {
 
 	CrystalExcalibur: {
 		DisplayName: Crystal Excalibur
-		Tooltip: ""
+		Tooltip: <right> to guard with a shield
 	}
 
 	Crystallus: {
@@ -1132,7 +1137,7 @@ Items: {
 
 	RestoredHeroSword: {
 		DisplayName: Restored Hero Sword
-		Tooltip: ""
+		Tooltip: <right> to guard with a shield
 	}
 
 	RottenSword: {
@@ -1237,7 +1242,7 @@ Items: {
 
 	StarMaelstorm: {
 		DisplayName: Star Maelstorm
-		Tooltip: ""
+		Tooltip: <right> for an alternate attack
 	}
 
 	StarSword: {
@@ -1292,7 +1297,11 @@ Items: {
 
 	SwordOfTheEmperor: {
 		DisplayName: Sword Of The Emperor
-		Tooltip: "'Grant them the Emperor's mercy. Let the heretics burn!'"
+		Tooltip:
+			'''
+			"Grant them the Emperor's mercy. Let the heretics burn!"
+			<right> to guard with a shield 
+			'''
 	}
 
 	SwordOfTheMultiverse: {
@@ -1456,7 +1465,7 @@ Items: {
 
 	TrueTerrablade: {
 		DisplayName: Terra Ensis
-		Tooltip: ""
+		Tooltip: <right> to guard with a shield
 	}
 
 	TwinsSword: {
@@ -1611,12 +1620,22 @@ Items: {
 
 	SkullOfFury: {
 		DisplayName: Skull Of Fury
-		Tooltip: ""
+		Tooltip: Increased melee damage and attack speed when below 30% life
 	}
 
 	TrueEnchantedSwordBanner: {
 		DisplayName: True Enchanted Sword Banner
 		Tooltip: ""
+	}
+
+	NazgulBanner: {
+		DisplayName: Nazgul Banner
+		Tooltip: ""
+	}
+
+	ElectricShortsword: {
+		DisplayName: High Voltage
+		Tooltip: Stuns enemies uppon contact
 	}
 }
 
@@ -1746,19 +1765,19 @@ Projectiles: {
 	ChlorophyteBolt.DisplayName: Chlorophyte Bolt
 	BladesOfBalance.DisplayName: Blades Of Balance
 	SilverCoin.DisplayName: Silver Coin
-	RedBeamV3.DisplayName: Red Beam V3
-	CrystalExcaliburEnergy.DisplayName: Crystal Excalibur Energy
-	StarDestroyerProj.DisplayName: Star Destroyer Proj
+	RedBeamV3.DisplayName: Red Beam
+	CrystalExcaliburEnergy.DisplayName: Crystal Excalibur
+	StarDestroyerProj.DisplayName: Star Destroyer
 	BaseCustomSwing.DisplayName: Base Custom Swing
 	Inflation.DisplayName: Inflation
-	SwordOfTheUniverseV9.DisplayName: Sword Of The Universe V9
+	SwordOfTheUniverseV9.DisplayName: Sword Of The Universe
 	BaseShortSword.DisplayName: Base Short Sword
 	BaseVilethorn.DisplayName: Base Vilethorn
 	StoneShortsword.DisplayName: Stone Shortsword
-	RazorpineProj.DisplayName: Razorpine Proj
+	RazorpineProj.DisplayName: Razorpine
 	Seed.DisplayName: Seed
-	CrystalVileShardShaft.DisplayName: Crystal Vile Shard Shaft
-	CrystalVileShardTip.DisplayName: Crystal Vile Shard Tip
+	CrystalVileShardShaft.DisplayName: Crystal Vile Shard
+	CrystalVileShardTip.DisplayName: Crystal Vile Shard
 	Bat.DisplayName: Bat
 	SmolderBlade.DisplayName: Smolder Blade
 	Snowball.DisplayName: Snowball
@@ -1782,6 +1801,16 @@ Projectiles: {
 	DeusExcaliburBeam.DisplayName: Deus Excalibur
 	PearlwoodProj.DisplayName: Pearlwood Proj
 	EnchantedSwordProj.DisplayName: Enchanted Sword Proj
+	ProjectileForcefield.DisplayName: Projectile Forcefield
+	MythrilBolt.DisplayName: Mythril Bolt
+	ElectricShortswordProj.DisplayName: High Voltage
+	GreatswordOfTheCosmos.DisplayName: Greatsword Of The Cosmos
+	StarSword.DisplayName: Star Sword
+	RobotBlade.DisplayName: Robot Blade
+	RedFlareEnergy.DisplayName: Red Flare Energy
+	RedFlareLongsword.DisplayName: Red Flare Longsword
+	SineWaveProj.DisplayName: Sine Wave Proj
+	DragonsDeath.DisplayName: Dragons Death
 }
 
 Configs: {
@@ -1811,6 +1840,11 @@ Configs: {
 			Label: Starter Swords
 			Tooltip: Enables the replacement of [i:3507] and [i:3501] with one of the following weapons: [i:UniverseOfSwords/DirtSword] [i:UniverseOfSwords/StoneSword] [i:UniverseOfSwords/StoneShortsword]
 		}
+
+		glowEffects: {
+			Label: Glow Effects
+			Tooltip: ""
+		}
 	}
 }
 
@@ -1829,6 +1863,12 @@ RedDamascusArmor.SetBonus:
 	10% increased melee damage
 	10% increased melee critical chance
 	Maximum life increased by 20
+	'''
+BlueDamascusArmor.SetBonus:
+	'''
+	14% endurance
+	7% increased melee critical chance
+	Maximum life increased by 60
 	'''
 
 NPCs: {
@@ -1866,3 +1906,4 @@ NPCs: {
 
 Misc.ReflectionChance: "[c/AC1CEE:projectile reflection chance]"
 Conditions.DownedInvasionT3: After defeating Old One's Army (Tier 3)
+Tooltip.ShieldGuard: <right> to guard with a shield

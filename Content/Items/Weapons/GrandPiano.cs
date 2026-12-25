@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -19,17 +20,17 @@ namespace UniverseOfSwords.Content.Items.Weapons
 
         public override void SetDefaults()
         {
-            Item.width = 70;
-            Item.height = 70;
+            Item.width = 60;
+            Item.height = 60;
             Item.scale = 1f;
             Item.rare = ItemRarityID.Orange;
             Item.crit = 10;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.useTime = 20;
             Item.useAnimation = 20;
-            Item.damage = 100;
+            Item.damage = 95;
             Item.knockBack = 8f;
-            Item.UseSound = new Terraria.Audio.SoundStyle($"{UniverseUtils.SoundsPath}Item/GrandPiano") with { Volume = 0.25f };
+            Item.UseSound = new SoundStyle($"{UniverseUtils.SoundsPath}Item/GrandPiano") with { Volume = 0.5f };
             Item.shoot = ProjectileID.WoodenArrowFriendly;
             Item.shootSpeed = 5f;
             Item.value = Item.sellPrice(gold: 10);
@@ -38,10 +39,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.holdStyle = 0;
         }
 
-        public override void UseStyle(Player player, Rectangle heldItemFrame)
-        {
-            player.itemLocation = player.Center;
-        }
+        public override void UseStyle(Player player, Rectangle heldItemFrame) => player.itemLocation = player.Center;
 
         public override void HoldItem(Player player)
         {

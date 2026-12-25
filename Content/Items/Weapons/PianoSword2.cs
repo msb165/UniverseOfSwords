@@ -57,14 +57,14 @@ namespace UniverseOfSwords.Content.Items.Weapons
         public override void AddRecipes()
         {
             Recipe recipe = CreateRecipe();
-            recipe.AddIngredient(ItemID.MushroomPiano, 1);
-            recipe.AddIngredient(ItemID.GranitePiano, 1);
-            recipe.AddIngredient(ItemID.MarblePiano, 1);
-            recipe.AddIngredient(ItemID.PumpkinPiano, 1);
-            recipe.AddIngredient(ItemID.DynastyPiano, 1);
-            recipe.AddIngredient(ItemID.FrozenPiano, 1);
-            recipe.AddIngredient(ItemID.GlassPiano, 1);
-            recipe.AddIngredient(ItemID.HoneyPiano, 1);
+            recipe.AddIngredient(ItemID.MushroomPiano);
+            recipe.AddIngredient(ItemID.GranitePiano);
+            recipe.AddIngredient(ItemID.MarblePiano);
+            recipe.AddIngredient(ItemID.PumpkinPiano);
+            recipe.AddIngredient(ItemID.DynastyPiano);
+            recipe.AddIngredient(ItemID.FrozenPiano);
+            recipe.AddIngredient(ItemID.GlassPiano);
+            recipe.AddIngredient(ItemID.HoneyPiano);
             recipe.AddTile(TileID.Sawmill);
             recipe.Register();
         }

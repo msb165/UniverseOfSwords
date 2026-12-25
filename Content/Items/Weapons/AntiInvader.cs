@@ -53,7 +53,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
                 return;
             }
 
-            for (int i = 0; i < 6; i++) //Replace 2 with number of projectiles
+            for (int i = 0; i < 6; i++)
             {
                 UniverseUtils.Spawn.SummonGenericSlash(target.Center, new(100, 220, 255), player.whoAmI, damageDone, 180, 0.5f);
             }

@@ -16,7 +16,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.useStyle = ItemUseStyleID.Rapier;
             Item.useTime = 15;
             Item.useAnimation = 15;
-            Item.damage = 30;
+            Item.damage = 37;
             Item.knockBack = 4f;
             Item.UseSound = SoundID.Item1;
             Item.value = Item.sellPrice(silver: 50);

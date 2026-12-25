@@ -38,7 +38,7 @@ namespace UniverseOfSwords.Content.Projectiles.Common
             Projectile.localAI[1]++;
             if (Projectile.localAI[1] > 10f && Main.rand.NextBool(3))
             {
-                int maxDust = 6;
+                int maxDust = 3;
                 for (int i = 0; i < maxDust; i++)
                 {
                     Vector2 spawnPosOffset = Vector2.Normalize(Projectile.velocity) * Projectile.Size / 2f;

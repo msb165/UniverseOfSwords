@@ -32,10 +32,16 @@ namespace UniverseOfSwords.Content.Items.Weapons
             Item.autoReuse = true;
             Item.DamageType = DamageClass.Melee;
             Item.holdStyle = 0;
+            Item.flame = true;
         }
 
         public override void HoldItem(Player player)
         {
+            if (ModContent.GetInstance<UniverseConfig>().glowEffects)
+            {
+                Lighting.AddLight(player.Center, Color.Orange.ToVector3() * 0.5f);
+            }
+            Item.flame = ModContent.GetInstance<UniverseConfig>().glowEffects;
             Item.holdStyle = ModContent.GetInstance<UniverseConfig>().enableHoldStyle ? 999 : 0;
         }
 
@@ -60,10 +66,7 @@ namespace UniverseOfSwords.Content.Items.Weapons
             target.AddBuff(BuffID.OnFire, 400);
         }
 
-        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
-        {
-            position += velocity * 4f - Vector2.UnitY * 32f;
-        }
+        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback) => position += velocity * 4f - Vector2.UnitY * 32f;
 
         public override void AddRecipes()
         {

@@ -41,7 +41,6 @@ namespace UniverseOfSwords.Content.Items.Armor
             recipe.AddIngredient(ItemID.LunarBar, 20);
             recipe.AddIngredient(ItemID.BossMaskBetsy, 1);
             recipe.AddIngredient(ModContent.ItemType<BlackBar>(), 15);
-            recipe.AddIngredient(null, "HaloOfHorrors", 1);
 			recipe.AddIngredient(null, "SwordShard", 5);
 			recipe.AddIngredient(null, "BlueDamascusHelmet", 1);
 			recipe.AddIngredient(null, "GreenDamascusHelmet", 1);
